@@ -1,0 +1,5 @@
+# Arquivos gerados e configuracoes locais
+*.exe
+*.o
+data/projetos.txt
+.vscode/

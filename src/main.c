@@ -7,6 +7,7 @@ void exibirMenu(void);
 // Controla a inicializacao, o menu e o encerramento do sistema
 int main(void) {
     int opcao = -1;
+    limparTela();
     if (!inicializarProjetos()) {
         return 1;
     }
@@ -25,8 +26,12 @@ int main(void) {
         if (leitura != 1) {
             printf("Erro: digite um numero inteiro!\n");
             opcao = -1;
+            pausarTela();
+            limparTela();
             continue;
         }
+        // Remove o menu antes de executar a opcao.
+        limparTela();
         switch (opcao) {
             case 1: cadastrarProjeto(); break;
             case 2: listarProjetos(); break;
@@ -49,6 +54,11 @@ int main(void) {
                 printf("Encerrando sistema...\n");
                 break;
             default: printf("Opcao invalida!\n");
+        }
+        // Mantem o resultado visivel ate o usuario pressionar ENTER.
+        if (opcao != 0) {
+            pausarTela();
+            limparTela();
         }
     } while (opcao != 0);
     return 0;

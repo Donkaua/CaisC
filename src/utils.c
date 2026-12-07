@@ -69,3 +69,27 @@ int lerInteiro(int *numero) {
     *numero = (int) valor;
     return 1;
 }
+
+// ================= Controle do terminal ================= //
+// Limpa a tela conforme o sistema operacional.
+void limparTela(void) {
+    fflush(stdout);
+#ifdef _WIN32
+    system("cls");
+#else
+    const char *terminal = getenv("TERM");
+    if (terminal != NULL && strcmp(terminal, "dumb") != 0) {
+        system("clear");
+    }
+#endif
+}
+
+// Aguarda ENTER antes de voltar ao menu.
+void pausarTela(void) {
+    if (feof(stdin) || ferror(stdin)) {
+        return;
+    }
+    printf("\nPressione ENTER para voltar ao menu...");
+    fflush(stdout);
+    limparEntrada();
+}

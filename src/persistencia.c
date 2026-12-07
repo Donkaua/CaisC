@@ -68,11 +68,25 @@ static int lerInteiroArquivo(FILE *arquivo, int *numero) {
 }
 
 /* Recupera os dados e valida quantidade, atributos, IDs e status.
- * Retorna quantidade carregada, 0 se inexistente ou -1 em erro. */
+ * Retorna quantidade carregada, 0 se vazio/inexistente ou -1 em erro. */
 int carregarArquivo(Projeto vetor[]) {
     FILE *arquivo = fopen(ARQUIVO_PROJETOS, "r");
     if (arquivo == NULL) {
         return errno == ENOENT ? 0 : -1;
+    }
+    // Um TXT inicialmente vazio representa zero projetos.
+    int primeiro = fgetc(arquivo);
+    if (primeiro == EOF) {
+        int erro = ferror(arquivo);
+        if (fclose(arquivo) != 0 || erro) {
+            return -1;
+        }
+        return 0;
+    }
+    // Devolve o primeiro caractere para a leitura da quantidade.
+    if (ungetc(primeiro, arquivo) == EOF) {
+        fclose(arquivo);
+        return -1;
     }
     int quantidade = 0;
     if (!lerInteiroArquivo(arquivo, &quantidade) || quantidade > MAX_PROJETOS) {

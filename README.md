@@ -8,7 +8,8 @@ Projeto acadêmico da disciplina de Estrutura de Dados do curso de Análise e De
 - Fila circular de aprovação FIFO: cadastro em Rascunho, processamento em Publicado.
 - Listagem por ID ou título com Bubble Sort sobre uma cópia dos registros.
 - Consulta por busca linear e busca binária.
-- Persistência em TXT e reconstrução da fila ao iniciar.
+- Persistência automática em TXT e reconstrução da fila ao iniciar.
+- Limpeza do terminal e pausa para leitura dos resultados antes de retornar ao menu.
 
 ## Organização
 
@@ -20,7 +21,7 @@ Projeto acadêmico da disciplina de Estrutura de Dados do curso de Análise e De
 - `src/utils.c`: validação e leitura de entradas.
 - `src/persistencia.c`: leitura e gravação de TXT.
 - `include/`: cabeçalhos dos módulos.
-- `data/`: armazenamento local, gerado durante a execução.
+- `data/projetos.txt`: arquivo inicialmente vazio, preenchido durante a execução.
 
 ## Compilação e execução
 
@@ -53,6 +54,8 @@ A consulta binária completa inclui ordenação prévia e, portanto, custa O(n²
 
 ## Persistência e limitações
 
-Os dados são gravados em `data/projetos.txt` ao encerrar normalmente. Ao reiniciar, os rascunhos voltam à fila na ordem original. A pasta `data` deve existir e o programa deve ser executado a partir da raiz.
+O arquivo `data/projetos.txt` é distribuído vazio, sem projetos de exemplo. Os dados são gravados após cada cadastro, atualização, exclusão ou publicação bem-sucedida e novamente no encerramento normal. Ao reiniciar, os rascunhos voltam à fila na ordem original. A pasta `data` deve existir e o programa deve ser executado a partir da raiz.
 
-O sistema suporta até 100 projetos, IDs manuais e um pesquisador por projeto (simplificação didática). A comparação de títulos distingue maiúsculas de minúsculas. Não há integração com SQL Server. Fechamento forçado pode perder alterações ainda não salvas; falha de gravação pode comprometer o TXT anterior.
+Os dados cadastrados ficam no computador local; o programa não envia informações ao GitHub. Como o TXT é versionado, evite incluí-lo em commits de alterações de código: use `git add` com os caminhos específicos, em vez de `git add .`.
+
+O sistema suporta até 100 projetos, IDs manuais e um pesquisador por projeto (simplificação didática). A comparação de títulos distingue maiúsculas de minúsculas. Não há integração com SQL Server. Falha de gravação pode comprometer o TXT anterior; nesse caso, as alterações continuam na memória enquanto o programa estiver aberto.

@@ -12,6 +12,15 @@ static Projeto projetos[MAX_PROJETOS];
 static int quantidadeProjetos = 0;
 static Fila filaAprovacao;
 
+// Salva as alteracoes no TXT sem depender do encerramento.
+static void salvarAutomaticamente(void) {
+    if (salvarProjetos()) {
+        printf("Dados salvos no arquivo TXT!\n");
+    } else {
+        printf("Erro ao salvar! Alteracoes mantidas na memoria.\n");
+    }
+}
+
 // ================= Inicializacao ================= //
 /* Recupera registros do TXT e reconstroi a fila com os rascunhos,
  * preservando a ordem original de cadastro. */
@@ -86,6 +95,7 @@ void cadastrarProjeto(void) {
     quantidadeProjetos++;
     printf("Cadastro realizado com sucesso!\n");
     printf("Projeto inserido na fila de aprovacao!\n");
+    salvarAutomaticamente();
 }
 
 // ================= Listagem ================= //
@@ -182,6 +192,7 @@ void atualizarProjeto(void) {
     }
     projetos[indice] = atualizado;
     printf("Projeto atualizado com sucesso!\n");
+    salvarAutomaticamente();
 }
 
 // ================= Exclusao ================= //
@@ -216,6 +227,7 @@ void excluirProjeto(void) {
     }
     quantidadeProjetos--;
     printf("Projeto excluido com sucesso!\n");
+    salvarAutomaticamente();
 }
 
 // ================= Fila de aprovacao ================= //
@@ -242,6 +254,7 @@ void processarProximoProjeto(void) {
     printf("Projeto publicado com sucesso!\n");
     printf("\n=== PROJETO PROCESSADO ===\n");
     exibirProjeto(&projetos[indice]);
+    salvarAutomaticamente();
 }
 
 // ================= Listagens ordenadas ================= //
